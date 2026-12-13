@@ -1,0 +1,14 @@
+#board{
+    display: grid;
+    grid-template-columns: repeat(8,min(10vh,10vw));
+    grid-template-rows: repeat(8,min(10vh,10vw));
+    border: solid cadetblue 4px;
+    background-color: aquamarine;
+    justify-content: center;
+    align-content: center;
+    height: 100vh;
+}
+*{margin: 0;}
+div{display: grid;
+    background-color: blueviolet;border: black solid 2px;
+}

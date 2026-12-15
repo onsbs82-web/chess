@@ -12,3 +12,43 @@
 div{display: grid;
     background-color: blueviolet;border: black solid 2px;
 }
+.piece{width: 100%;
+    height: 100%;
+    background-size: cover;
+    transition: width 0.5s,height .5s,transform 0.5s ;
+    cursor: grab;
+    user-select: none;
+}
+.piece:hover{
+    transform: translateX(3px);
+    width: 90%;
+    height: 90%;
+}
+#board div {
+  background-color: #ffffff;
+}
+
+/* Odd rows (1, 3, 5, 7): color even squares (2, 4, 6, 8) black */
+#board div:nth-child(16n + 2),
+#board div:nth-child(16n + 4),
+#board div:nth-child(16n + 6),
+#board div:nth-child(16n + 8),
+/* Even rows (2, 4, 6, 8): color odd squares (9, 11, 13, 15) black */
+#board div:nth-child(16n + 9),
+#board div:nth-child(16n + 11),
+#board div:nth-child(16n + 13),
+#board div:nth-child(16n + 15) {
+  background-color: #000000;
+}
+
+.piece.dragging {
+  position: fixed;
+pointer-events: none; /* Lets the cursor detect the square underneath */
+  z-index: 10px;
+  cursor: grabbing;
+  /* Keeps the piece sized properly when detached from the square */
+  width: 100px; 
+  height: 90px;
+    transition: none;
+  transform: none;
+}

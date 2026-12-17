@@ -1,47 +1,67 @@
-let draggedPiece = null;
+let activePiece = null;
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+const DRAG_THRESHOLD = 5;
 
-// 1. Start holding the piece
+document.addEventListener('click', (e) => {
+  if(!e.target.classList.contains('piece')){
+    clearHighlights() 
+  }
+})
+// 1. Start holding (show valid moves immediately & prepare for drag)
 document.addEventListener('mousedown', (e) => {
   if (e.target.classList.contains('piece')) {
-    e.preventDefault(); // Stops default browser ghost-drag
-    draggedPiece = e.target;
-    draggedPiece.classList.add('dragging');
-    movePieceToCursor(e);
-    const currentSquare = e.target.parentElement; // Gets the .square div
-    const nextSquare = currentSquare.nextElementSibling; // Gets the square to the right
+    e.preventDefault();
+    activePiece = e.target;
+    startX = e.clientX;
+    startY = e.clientY;
+    isDragging = false;
 
-    if (nextSquare) {
-      nextSquare.style.background = "blue";
-    }
+    // Show valid squares as soon as you click or grab the piece
+    handlePieceClick(activePiece);
   }
 });
 
-// 2. Follow the cursor while holding
+// 2. Follow the cursor once moved past 5px
 document.addEventListener('mousemove', (e) => {
-  if (draggedPiece) {
+  if (!activePiece) return;
+
+  if (!isDragging) {
+    const dx = Math.abs(e.clientX - startX);
+    const dy = Math.abs(e.clientY - startY);
+    if (dx > DRAG_THRESHOLD || dy > DRAG_THRESHOLD) {
+      isDragging = true;
+      activePiece.classList.add('dragging');
+    }
+  }
+
+  if (isDragging) {
     movePieceToCursor(e);
   }
 });
 
 // 3. Release the piece
 document.addEventListener('mouseup', () => {
-  if (draggedPiece) {
-    draggedPiece.classList.remove('dragging');
-    draggedPiece.style.left = '';
-    draggedPiece.style.top = '';
-    draggedPiece = null;
+  if (!activePiece) return;
+
+  if (isDragging) {
+    activePiece.classList.remove('dragging');
+    activePiece.style.left = '';
+    activePiece.style.top = '';
+    // Optional: clearHighlights() here if you only want highlights to stay on click
   }
+
+  activePiece = null;
+  isDragging = false;
 });
 
-// Helper function to center the image on the mouse pointer
 function movePieceToCursor(e) {
-  const halfWidth = draggedPiece.offsetWidth / 2;
-  const halfHeight = draggedPiece.offsetHeight / 2;
-  draggedPiece.style.left = `${e.clientX - halfWidth}px`;
-  draggedPiece.style.top = `${e.clientY - halfHeight}px`;
+  const halfWidth = activePiece.offsetWidth / 2;
+  const halfHeight = activePiece.offsetHeight / 2;
+  activePiece.style.left = `${e.clientX - halfWidth}px`;
+  activePiece.style.top = `${e.clientY - halfHeight}px`;
 }
-
-
 
 function getSquare(row, col) {
   if (row < 0 || row > 7 || col < 0 || col > 7) return null;
@@ -52,4 +72,52 @@ function clearHighlights() {
   document.querySelectorAll('.square.highlight').forEach(sq => {
     sq.classList.remove('highlight');
   });
+}
+
+function handlePieceClick(piece) {
+  clearHighlights();
+
+  const currentSquare = piece.parentElement;
+  const row = Number(currentSquare.dataset.row);
+  const col = Number(currentSquare.dataset.col);
+  const type = piece.dataset.type;
+  const color = piece.dataset.color;
+
+  // White moves UP (-1), Black moves DOWN (+1)
+  const direction = color === 'white' ? 1 : -1;
+
+  // 1. PAWN: 1 square forward (and 2 squares if on starting row)
+  if (type === 'pawn') {
+    const oneStep = getSquare(row + direction, col);
+    if (oneStep) oneStep.classList.add('highlight');
+
+    // Fixed starting rows: White starts at row 6, Black at row 1
+    const isStartingRow = (color === 'white' && row === 1) || (color === 'black' && row === 6);
+    if (isStartingRow) {
+      const twoSteps = getSquare(row + direction * 2, col);
+      if (twoSteps) twoSteps.classList.add('highlight');
+    }
+  }
+
+  // 2. BISHOP: slide along all 4 diagonal directions
+  if (type === 'bishop') {
+    const diagonalDirections = [
+      [-1, -1],
+      [-1,  1],
+      [ 1, -1],
+      [ 1,  1]
+    ];
+
+    diagonalDirections.forEach(([dRow, dCol]) => {
+      let r = row + dRow;
+      let c = col + dCol;
+
+      while (r >= 0 && r <= 7 && c >= 0 && c <= 7) {
+        const target = getSquare(r, c);
+        if (target) target.classList.add('highlight');
+        r += dRow;
+        c += dCol;
+      }
+    });
+  }
 }

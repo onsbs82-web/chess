@@ -3,11 +3,22 @@ let isDragging = false;
 let startX = 0;
 let startY = 0;
 const DRAG_THRESHOLD = 5;
+let clickedPiece=null;
 
 document.addEventListener('click', (e) => {
-  if(!e.target.classList.contains('piece')){
+    if (!clickedPiece && e.target.classList.contains('piece')) {
+    clickedPiece=e.target;
+  }
+  else{
+  if(e.target.classList.contains("highlight")){
+    e.target.appendChild(clickedPiece);
+  }
+  clickedPiece=null;
+}
+  if(!clickedPiece){
     clearHighlights() 
   }
+
 })
 // 1. Start holding (show valid moves immediately & prepare for drag)
 document.addEventListener('mousedown', (e) => {
@@ -42,7 +53,7 @@ document.addEventListener('mousemove', (e) => {
 });
 
 // 3. Release the piece
-document.addEventListener('mouseup', () => {
+document.addEventListener('mouseup', (a) => {
   if (!activePiece) return;
 
   if (isDragging) {
@@ -51,6 +62,14 @@ document.addEventListener('mouseup', () => {
     activePiece.style.top = '';
     // Optional: clearHighlights() here if you only want highlights to stay on click
   }
+  document.addEventListener('mouseover', e => {
+    if(e.target.classList.contains("highlight")){
+      squareUnderneath=document.elementFromPoint(e.clientX, e.clientY)
+      if(squareUnderneath.classList.contains("square")){
+        e.target.appendChild(activePiece)
+      }
+    }
+  })
 
   activePiece = null;
   isDragging = false;

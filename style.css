@@ -6,8 +6,8 @@
     grid-template-rows: repeat(8,1fr);
     border: double cadetblue  10px;
     background-color: aquamarine;
-    height: 590px;
-    width: 590px;
+    height: 597px;
+    width: 595px;
     justify-content: center;
     align-items: center;
     grid-gap: 0px;

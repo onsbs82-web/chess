@@ -6,10 +6,10 @@ const DRAG_THRESHOLD = 5;
 let clickedPiece=null;
 
 document.addEventListener('click', (e) => {
-    if (!clickedPiece && e.target.classList.contains('piece')) {
+    if (e.target.classList.contains('piece')) {
     clickedPiece=e.target;
   }
-  else{
+  else if(!e.target.classList.contains('piece')){
   if(e.target.classList.contains("highlight")){
     e.target.appendChild(clickedPiece);
   }

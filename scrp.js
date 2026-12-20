@@ -60,7 +60,7 @@ document.addEventListener('mouseup', (a) => {
     activePiece.classList.remove('dragging');
     activePiece.style.left = '';
     activePiece.style.top = '';
-    // Optional: clearHighlights() here if you only want highlights to stay on click
+    clearHighlights()
   }
   document.addEventListener('mouseover', e => {
     if(e.target.classList.contains("highlight")){
@@ -118,15 +118,15 @@ function handlePieceClick(piece) {
     }
   }
 
-  // 2. BISHOP: slide along all 4 diagonal directions
-  if (type === 'bishop') {
-    const diagonalDirections = [
+  const diagonalDirections = [
       [-1, -1],
       [-1,  1],
       [ 1, -1],
       [ 1,  1]
     ];
 
+  // 2. BISHOP: slide along all 4 diagonal directions
+  if (type === 'bishop') {
     diagonalDirections.forEach(([dRow, dCol]) => {
       let r = row + dRow;
       let c = col + dCol;
@@ -139,4 +139,63 @@ function handlePieceClick(piece) {
       }
     });
   }
+
+  if (type === 'queen') {
+      diagonalDirections.forEach(([dRow, dCol]) => {
+      let r = row + dRow;
+      let c = col + dCol;
+
+      while (r >= 0 && r <= 7 && c >= 0 && c <= 7) {
+        const target = getSquare(r, c);
+        if (target) target.classList.add('highlight');
+        r += dRow;
+        c += dCol;
+        
+      }});
+      
+      for(let i=0;i<8;i++){
+        getSquare(i,col).classList.add('highlight');
+
+      }
+
+      for(let i=0;i<8;i++){
+        getSquare(row,i).classList.add('highlight');
+        
+      }
+      piece.parentElement.classList.remove('highlight');}
+    
+
+
+    if (type === 'rook'){
+      for(let i=0;i<8;i++){
+        getSquare(i,col).classList.add('highlight');
+
+      }
+
+      for(let i=0;i<8;i++){
+        getSquare(row,i).classList.add('highlight');
+        
+      }
+      piece.parentElement.classList.remove('highlight');
+    }
+  
+    if (type === 'knight'){
+      const up=row+2;
+      const right=col+2;
+      let i=0;
+      const direct=1;
+
+      while(i!=8){
+        
+        if(getSquare(up,col+direct)!=null){
+          getSquare(up,col+direct).parentElement.classList.add('hightlight')
+          direct*=-1
+          i++
+          if(i==2 || i==6){
+            up-=4
+          }
+        }
+      }
+
+    }
 }

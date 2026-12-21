@@ -179,23 +179,46 @@ function handlePieceClick(piece) {
       piece.parentElement.classList.remove('highlight');
     }
   
-    if (type === 'knight'){
-      const up=row+2;
-      const right=col+2;
-      let i=0;
-      const direct=1;
+    if (type === 'knigth'){
+      let c=col
+      let r=row
 
-      while(i!=8){
-        
-        if(getSquare(up,col+direct)!=null){
-          getSquare(up,col+direct).parentElement.classList.add('hightlight')
-          direct*=-1
-          i++
-          if(i==2 || i==6){
-            up-=4
-          }
-        }
-      }
+      r+=2
+      night1(r,c);
+      r-=4
+      night1(r,c)
+      r=row
+      c+=2
+      night2(r,c)
+      c-=4
+      night2(r,c)
+      
+      
 
     }
 }
+
+function night1(re,ce){
+  let target=getSquare(re,ce+1)
+  if(target){
+    target.classList.add('highlight');
+  }
+  target=getSquare(re,ce-1)
+  if(target){
+    target.classList.add('highlight');
+  }
+}
+function night2(re,ce){
+  let target = getSquare(re + 1, ce);
+  if (target) 
+    target.classList.add('highlight');
+
+  target = getSquare(re - 1, ce);
+  if (target) 
+    target.classList.add('highlight');
+}
+
+
+
+
+

@@ -228,8 +228,21 @@ function night2(re,ce){
   if (target) 
     target.classList.add('highlight');
 }
+let player = null;
+let board = document.getElementById("board")
+const b=document.querySelector(".btnb")
+const w=document.querySelector(".btnw")
+b.addEventListener('click', (z)=> {
+  player="black"
+  board.style.display="grid"
+  b.parentElement.style.display="none"
 
+})
+w.addEventListener('click', ()=> {
+  player="white"
+  board.style.display="grid"
+  w.parentElement.style.display="none"
 
-
+})
 
 

@@ -1,7 +1,7 @@
 #board{
   margin: auto;
   margin-top: 70px;
-    display: grid;
+    display: none;
     grid-template-columns: repeat(8,1fr);
     grid-template-rows: repeat(8,1fr);
     border: double cadetblue  10px;
@@ -12,11 +12,39 @@
     align-items: center;
     grid-gap: 0px;
 }
-body{
-  background-image: url(bgimg.jpeg);
-  background-repeat: no-repeat;
-  background-size: cover;
-  
+.btn{
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20rem;
+}
+.btnw{
+  border: #00ff0d 5px solid;
+  background-color: #000000;
+  color: white      ;
+  border-radius: 9px 0 9px;
+    height: 5rem;
+    width: 10%;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.btnb{
+  border: #ffff00 5px solid;
+  color: #000000;
+border-radius: 9px 0 9px;
+  height: 5rem;
+  width: 10rem;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+.btnb:hover,.btnw:hover{
+  background-color: grey;
+}
+#bgimg{
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top:0;
+  right: 0;
+  z-index: -20;
 }
 *{margin: 0;}
 .square {

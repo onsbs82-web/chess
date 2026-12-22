@@ -196,7 +196,18 @@ function handlePieceClick(piece) {
       
 
     }
-}
+
+    if(type === 'king'){
+      const king=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]
+      king.forEach(([dRow, dCol]) => {
+        let r=row+dRow
+        let c=col+dCol
+      let target=getSquare(r,c);
+      if(target){
+        target.classList.add('highlight')
+      }
+      })
+}}
 
 function night1(re,ce){
   let target=getSquare(re,ce+1)

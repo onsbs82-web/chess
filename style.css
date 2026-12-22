@@ -12,7 +12,12 @@
     align-items: center;
     grid-gap: 0px;
 }
-
+body{
+  background-image: url(bgimg.jpeg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  
+}
 *{margin: 0;}
 .square {
   border: solid black 0.5px;

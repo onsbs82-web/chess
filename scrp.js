@@ -6,6 +6,11 @@ const DRAG_THRESHOLD = 5;
 let clickedPiece=null;
 
 document.addEventListener('click', (e) => {
+   if(clickedPiece!=null && e.target.parentElement.classList.contains("highlight") && e.target.classList.contains("piece") && e.target.dataset.color != clickedPiece.dataset.color ){
+   let parentElement=e.target.parentElement
+    e.target.remove
+    parentElement.appendChild(clickedPiece)
+  }
     if (e.target.classList.contains('piece')) {
     clickedPiece=e.target;
   }
@@ -13,6 +18,7 @@ document.addEventListener('click', (e) => {
   if(e.target.classList.contains("highlight")){
     e.target.appendChild(clickedPiece);
   }
+
   clickedPiece=null;
 }
   if(!clickedPiece){
@@ -60,20 +66,28 @@ document.addEventListener('mouseup', (a) => {
     activePiece.classList.remove('dragging');
     activePiece.style.left = '';
     activePiece.style.top = '';
-    clearHighlights()
-  }
-  document.addEventListener('mouseover', e => {
-    if(e.target.classList.contains("highlight")){
-      squareUnderneath=document.elementFromPoint(e.clientX, e.clientY)
-      if(squareUnderneath.classList.contains("square")){
-        e.target.appendChild(activePiece)
-        else if(squareUnderneath.classList.contains("piece") && e.target.dataset.color!=activePiece.dataset.color){
-          e.target.remove()
-          e.target.parentElement.appendChild(activePiece)
-        }
+    let elementUnderneath=document.elementFromPoint(a.clientX, a.clientY);
+
+  if (elementUnderneath) {
+      // Case A: Dropped directly on an empty highlighted square
+      if (elementUnderneath.classList.contains("square") && elementUnderneath.classList.contains("highlight")) {
+        elementUnderneath.appendChild(activePiece);
+      }
+      // Case B: Dropped on top of an enemy piece inside a highlighted square
+      else if (
+        elementUnderneath.classList.contains("piece") &&
+        elementUnderneath.parentElement.classList.contains("highlight") &&
+        elementUnderneath.dataset.color !== activePiece.dataset.color
+      ) {
+        const targetSquare = elementUnderneath.parentElement; // Save parent BEFORE removing!
+        elementUnderneath.remove();
+        targetSquare.appendChild(activePiece);
       }
     }
-  })
+
+    // 2. Clear highlights AFTER checking the drop
+    clearHighlights();
+  }
 
   activePiece = null;
   isDragging = false;

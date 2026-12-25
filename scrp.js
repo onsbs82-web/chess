@@ -67,6 +67,10 @@ document.addEventListener('mouseup', (a) => {
       squareUnderneath=document.elementFromPoint(e.clientX, e.clientY)
       if(squareUnderneath.classList.contains("square")){
         e.target.appendChild(activePiece)
+        else if(squareUnderneath.classList.contains("piece") && e.target.dataset.color!=activePiece.dataset.color){
+          e.target.remove()
+          e.target.parentElement.appendChild(activePiece)
+        }
       }
     }
   })
@@ -109,6 +113,7 @@ function handlePieceClick(piece) {
   if (type === 'pawn') {
     const oneStep = getSquare(row + direction, col);
     if (oneStep) oneStep.classList.add('highlight');
+    
 
     // Fixed starting rows: White starts at row 6, Black at row 1
     const isStartingRow = (color === 'white' && row === 1) || (color === 'black' && row === 6);
@@ -228,21 +233,25 @@ function night2(re,ce){
   if (target) 
     target.classList.add('highlight');
 }
+
 let player = null;
 let board = document.getElementById("board")
 const b=document.querySelector(".btnb")
 const w=document.querySelector(".btnw")
+const sidew=document.querySelector(".sidew")
+const sideb=document.querySelector(".sideb")
+
 b.addEventListener('click', (z)=> {
   player="black"
   board.style.display="grid"
   b.parentElement.style.display="none"
-
+  sidew.parentElement.style.display="flex"
 })
 w.addEventListener('click', ()=> {
   player="white"
   board.style.display="grid"
   w.parentElement.style.display="none"
-
+  sideb.parentElement.style.display="flex"
 })
 
 

@@ -1,5 +1,5 @@
 #board{
-  margin: auto;
+
   margin-top: 70px;
     display: none;
     grid-template-columns: repeat(8,1fr);
@@ -105,4 +105,54 @@ pointer-events: none; /* Lets the cursor detect the square underneath */
 
 .dark {
   background-color: #000000;
+}
+#mother_board{
+  display: none;
+
+}
+.sidew{
+  display: flex;
+  flex-direction: column;
+  background-color: aliceblue;
+  width: 5rem;
+  height: 597px;
+  margin-left: 20rem;
+  margin-right: 20px;
+  margin-top: 76px;
+  border: cadetblue 6px dashed;
+}
+.sideb{
+  display: flex;
+  flex-direction: column;
+  background-color: rgb(25, 24, 24);
+  width: 5rem;
+  height: 597px;
+  margin-left: 20px;
+  margin-right: 20rem;
+  margin-top: 76px;
+  border: cadetblue 6px dashed;
+}
+#pointsw{
+  width: 90%;
+  height: 5%;
+  background-color: cadetblue;
+
+  border: aliceblue 5px double;
+}
+#pointsb{
+  width: 90%;
+  height: 5%;
+  background-color: cadetblue;
+
+  border: rgb(25, 24, 24) 5px double;
+}
+#pointsw span{
+  color: aliceblue; 
+  font-weight: bolder;
+  padding: 4px;
+}
+#pointsb span{
+  color: rgb(25, 24, 24);
+  font-weight: bolder;
+  padding: 4px;
 }
